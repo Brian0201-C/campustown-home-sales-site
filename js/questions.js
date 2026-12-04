@@ -89,7 +89,7 @@
     const node = el("q3");
     const chart = C.get(node);
     const opt = C.base(t, "Rank by mean sale price, before and after the price rule", node);
-    const side = C.narrow() ? 112 : 170;
+    const side = C.narrow() ? 116 : 170;
     opt.grid = { left: side, right: side, top: C.pad(64), bottom: 16 };
     opt.tooltip.trigger = "item";
     opt.xAxis = { type: "category", data: ["All rows", "$10K–$5M only"], boundaryGap: false, position: "top", axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: t.ink, fontWeight: 600, fontSize: 12, margin: 14, interval: 0 }, splitLine: { show: true, lineStyle: { color: t.line } } };
@@ -98,7 +98,7 @@
       const changed = d.change !== 0;
       const color = d.change < 0 ? t.accent : d.change > 0 ? t.accent2 : t.neutral;
       const nm = C.narrow() ? city(d.c).replace(/, [A-Z]{2}$/, "") : city(d.c);
-      const lab = { fontSize: C.narrow() ? 10 : 12, color: changed ? t.ink : t.muted, fontWeight: changed ? 600 : 400, distance: 8 };
+      const lab = { fontSize: C.narrow() ? 11 : 12, color: changed ? t.ink : t.muted, fontWeight: changed ? 600 : 400, distance: C.narrow() ? 6 : 8 };
       return {
         type: "line", name: city(d.c), z: changed ? 3 : 2,
         data: [
@@ -186,7 +186,7 @@
       color: r.answer.includes(d) ? t.accent : t.neutral,
       label: `${C.narrow() ? moneyShort(d.median) : money(d.median)} · ${int(d.n)}`,
       tip: `<b>${esc(city(d.c))}</b><br>Median sale price: ${money(d.median)}<br>Sales with ${label}: ${int(d.n)}`,
-    })), { title: `Median sale price, ${label} (label: price · number of sales)`, xName: "Median sale price", yName: "City", axisFormat: moneyShort, labelRoom: 150 });
+    })), { title: `Median sale price by city, homes with ${label}`, subtitle: "Bar labels: median price · number of sales", xName: "Median sale price", yName: "City", axisFormat: moneyShort, labelRoom: 150 });
   }
 
   function renderQ8() {
@@ -212,7 +212,7 @@
       color: r.answer.includes(d) ? t.accent : t.neutral,
       label: `${days(d.median)} · ${int(d.n)}`,
       tip: `<b>${esc(city(d.c))}</b><br>Median days on market: ${days(d.median)}<br>Sales used: ${int(d.n)}`,
-    })), { title: "Median days on market (label: days · number of sales)", xName: "Median days on market", yName: "City", axisFormat: (v) => v, labelRoom: 120 });
+    })), { title: "Median days on market by city", subtitle: "Bar labels: median days · number of sales", xName: "Median days on market", yName: "City", axisFormat: (v) => v, labelRoom: 120 });
   }
 
   function renderQ9() {

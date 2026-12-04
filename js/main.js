@@ -54,6 +54,7 @@
       let best = null, ratio = 0;
       for (const [id, r] of visible) if (r > ratio) { best = id; ratio = r; }
       links.forEach((a) => a.classList.toggle("is-active", byId.get(best) === a));
+      if (best) document.getElementById("jump").value = best;
     }, { rootMargin: "-80px 0px -45% 0px", threshold: [0, 0.1, 0.25, 0.5] });
     for (const id of byId.keys()) { const sec = document.getElementById(id); if (sec) obs.observe(sec); }
   }
@@ -84,6 +85,12 @@
       let timer;
       window.addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(renderAll, 200); });
       highlightCurrentSection();
+      document.getElementById("jump").addEventListener("change", (e) => {
+        const target = document.getElementById(e.target.value);
+        if (!target) return;
+        target.scrollIntoView({ behavior: "smooth" });
+        history.replaceState(null, "", window.location.pathname + window.location.search + "#" + target.id);
+      });
     } catch (err) {
       loading.textContent = "The data could not be loaded. Please refresh the page. (" + err.message + ")";
     }
