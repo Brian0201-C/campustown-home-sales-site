@@ -43,6 +43,20 @@
     });
   }
 
+  /* Mark the top-bar link of the section being read. */
+  function highlightCurrentSection() {
+    const links = [...document.querySelectorAll(".toc-links a")];
+    const byId = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
+    const visible = new Map();
+    const obs = new IntersectionObserver((entries) => {
+      for (const e of entries) visible.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0);
+      let best = null, ratio = 0;
+      for (const [id, r] of visible) if (r > ratio) { best = id; ratio = r; }
+      links.forEach((a) => a.classList.toggle("is-active", byId.get(best) === a));
+    }, { rootMargin: "-80px 0px -45% 0px", threshold: [0, 0.1, 0.25, 0.5] });
+    for (const id of byId.keys()) { const sec = document.getElementById(id); if (sec) obs.observe(sec); }
+  }
+
   async function init() {
     const loading = document.getElementById("loading");
     try {
@@ -64,6 +78,7 @@
       }
       let timer;
       window.addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(renderAll, 200); });
+      highlightCurrentSection();
     } catch (err) {
       loading.textContent = "The data could not be loaded. Please refresh the page. (" + err.message + ")";
     }

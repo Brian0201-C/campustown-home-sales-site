@@ -33,7 +33,7 @@
       tooltip: {
         backgroundColor: t.card, borderColor: t.line, borderWidth: 1, padding: [8, 12],
         textStyle: { color: t.ink, fontFamily: t.font, fontSize: 13 },
-        extraCssText: "box-shadow:0 4px 14px rgba(0,0,0,.18);border-radius:8px;",
+        extraCssText: "box-shadow:0 10px 30px -10px rgba(0,0,0,.35);border-radius:12px;",
       },
     };
   }
@@ -64,8 +64,8 @@
       splitLine: { show: false },
     });
     opt.series = [{
-      type: "bar", barMaxWidth: 22,
-      data: items.map((d) => ({ value: d.value, itemStyle: { color: d.color, borderRadius: d.value < 0 ? [3, 0, 0, 3] : [0, 3, 3, 0] } })),
+      type: "bar", barMaxWidth: 20,
+      data: items.map((d) => ({ value: d.value, itemStyle: { color: d.color, borderRadius: d.value < 0 ? [6, 0, 0, 6] : [0, 6, 6, 0] } })),
       label: { show: true, position: "right", color: t.ink, fontFamily: t.font, fontSize: narrow() ? 10 : 12, formatter: (p) => items[p.dataIndex].label },
     }];
     chart.setOption(opt, true);
@@ -110,7 +110,7 @@
         const x0 = api.value(0);
         const p0 = api.coord([x0, api.value(1)]);
         const p1 = api.coord([x0 + width, 0]);
-        return { type: "rect", shape: { x: p0[0] + 1, y: p0[1], width: Math.max(1, p1[0] - p0[0] - 2), height: p1[1] - p0[1] }, style: { fill: t.neutral } };
+        return { type: "rect", shape: { x: p0[0] + 1, y: p0[1], width: Math.max(1, p1[0] - p0[0] - 2), height: p1[1] - p0[1], r: [3, 3, 0, 0] }, style: { fill: t.neutral } };
       },
       encode: { x: 0, y: 1 },
       data: bins.map((n, i) => [lo + i * width, n]),
