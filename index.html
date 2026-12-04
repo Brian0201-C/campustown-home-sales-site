@@ -9,9 +9,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="css/styles.css">
+  <script>
+    /* Apply the saved or system theme before the page draws, so it does not flash. */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
 </head>
-<body>
+<body class="is-loading">
   <header class="hero">
     <div class="wrap">
       <p class="eyebrow">College-town home sales · 2023 to 2026</p>
@@ -26,10 +36,18 @@
     </div>
   </header>
 
-  <nav class="toc" aria-label="Questions">
-    <div class="wrap">
-      <a href="#q1">Q1</a><a href="#q2">Q2</a><a href="#q3">Q3</a><a href="#q4">Q4</a><a href="#q5">Q5</a>
-      <a href="#q6">Q6</a><a href="#q7">Q7</a><a href="#q8">Q8</a><a href="#q9">Q9</a><a href="#q10">Q10</a>
+  <nav class="toc" aria-label="Sections">
+    <div class="wrap toc-inner">
+      <div class="toc-links">
+        <a href="#q1">Q1</a><a href="#q2">Q2</a><a href="#q3">Q3</a><a href="#q4">Q4</a><a href="#q5">Q5</a>
+        <a href="#q6">Q6</a><a href="#q7">Q7</a><a href="#q8">Q8</a><a href="#q9">Q9</a><a href="#q10">Q10</a>
+        <a href="#explore">Explore</a><a href="#methods">Methods</a>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+        <span class="theme-label">Dark mode</span>
+      </button>
     </div>
   </nav>
 
@@ -147,6 +165,146 @@
       <div class="chart" data-chart style="height:380px"></div>
       <p class="note">Sales at or under the budget with at least this many bedrooms, sales from $10,000 to $5,000,000. Distance is straight-line miles to the campus landmark (miles_to_campus).</p>
     </section>
+    <section id="explore" class="explore">
+      <p class="qnum">Explore</p>
+      <h2>Explore the data</h2>
+      <p class="section-intro">Filter the 35,371 sales with a valid price and everything in this section updates: the key numbers, the map, the price chart, the comparison and the table. These filters do not change Q1–Q10. Your settings are saved in the page address, so a copied link opens this exact view.</p>
+
+      <form class="filters" id="filters" aria-label="Filters" onsubmit="return false">
+        <label class="field">Area
+          <select id="f-area"></select>
+        </label>
+        <label class="field">Year of sale
+          <select id="f-year"></select>
+        </label>
+        <label class="field">Bedrooms
+          <select id="f-beds">
+            <option value="any">Any</option><option value="1">1</option><option value="2">2</option>
+            <option value="3">3</option><option value="4">4</option><option value="5+">5 or more</option>
+          </select>
+        </label>
+        <fieldset class="field">
+          <legend>Sale price ($)</legend>
+          <div class="pair">
+            <input id="f-pmin" type="number" min="10000" max="5000000" step="10000" inputmode="numeric" aria-label="Minimum sale price">
+            <span aria-hidden="true">to</span>
+            <input id="f-pmax" type="number" min="10000" max="5000000" step="10000" inputmode="numeric" aria-label="Maximum sale price">
+          </div>
+          <p class="field-hint">$10,000 to $5,000,000, both included.</p>
+        </fieldset>
+        <fieldset class="field range-field">
+          <legend>Living area (sq ft)</legend>
+          <div class="dual-range">
+            <div class="dual-track"><span id="f-sq-fill" class="dual-fill"></span></div>
+            <input id="f-sq-lo" type="range" min="0" step="100" aria-label="Minimum living area, slider">
+            <input id="f-sq-hi" type="range" min="0" step="100" aria-label="Maximum living area, slider">
+          </div>
+          <div class="pair">
+            <input id="f-sqmin" type="number" min="0" step="100" inputmode="numeric" aria-label="Minimum living area in square feet">
+            <span aria-hidden="true">to</span>
+            <input id="f-sqmax" type="number" min="0" step="100" inputmode="numeric" aria-label="Maximum living area in square feet">
+          </div>
+          <p class="field-hint">0 to <span id="f-sq-max-label"></span> sq ft. Narrowing the range leaves out sales with no living area recorded.</p>
+        </fieldset>
+        <fieldset class="field features">
+          <legend>Home features</legend>
+          <label>Garage
+            <select id="f-gar"><option value="any">Any</option><option value="yes">Yes</option><option value="no">No</option><option value="unknown">Unknown</option></select>
+          </label>
+          <label>Basement
+            <select id="f-bas"><option value="any">Any</option><option value="yes">Yes</option><option value="no">No</option><option value="unknown">Unknown</option></select>
+          </label>
+          <label>Fireplace
+            <select id="f-fp"><option value="any">Any</option><option value="yes">Yes</option><option value="no">No</option><option value="unknown">Unknown</option></select>
+          </label>
+        </fieldset>
+        <div class="filter-actions">
+          <button type="button" id="f-reset" class="btn">Reset filters</button>
+          <button type="button" id="f-copy" class="btn btn-primary">Copy link to this view</button>
+          <span id="f-copied" class="copied" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <div class="xstats" aria-live="polite">
+        <div class="xstat"><b data-x="n">–</b><span>sales</span></div>
+        <div class="xstat"><b data-x="price">–</b><span>median sale price</span></div>
+        <div class="xstat"><b data-x="ppsf">–</b><span>median price per sq ft</span></div>
+        <div class="xstat"><b data-x="dom">–</b><span>median days on market</span></div>
+        <div class="xstat"><b data-x="mi">–</b><span>median distance to campus</span></div>
+      </div>
+      <p id="x-summary" class="x-summary"></p>
+
+      <div class="panels">
+        <div class="panel">
+          <h3>Where the sales are</h3>
+          <p class="panel-hint">Circle size shows the number of matching sales. Click a city to filter everything in this section to it; click it again to show all areas.</p>
+          <div id="x-map" class="map" role="region" aria-label="Map of the 18 cities"></div>
+        </div>
+        <div class="panel">
+          <div id="x-hist" class="chart" style="height:420px"></div>
+          <p class="panel-hint">The last bar collects the most expensive 1% of the selected sales.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Compare two areas</h3>
+        <p class="panel-hint">Uses the filters above, except Area.</p>
+        <div class="cmp-pickers">
+          <label class="field"><span><i class="swatch swatch-a"></i>Area A</span><select id="cmp-a"></select></label>
+          <label class="field"><span><i class="swatch swatch-b"></i>Area B</span><select id="cmp-b"></select></label>
+        </div>
+        <div class="cmp">
+          <div class="cmp-row cmp-head"><div class="cmp-label"></div><div class="cmp-cell" id="cmp-name-a"></div><div class="cmp-cell" id="cmp-name-b"></div></div>
+          <div id="cmp-body"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Cities in the selection</h3>
+        <p class="panel-hint">Click a column header to sort. <span class="phone-only">Price and days on market are medians. A wider screen shows more columns.</span></p>
+        <div class="table-wrap"><table id="x-table" class="data-table"></table></div>
+      </div>
+    </section>
+
+    <section id="methods" class="methods">
+      <p class="qnum">Methods</p>
+      <h2>Data and methods</h2>
+      <div class="methods-grid">
+        <div>
+          <h3>The data</h3>
+          <p>35,442 home sales around 11 university campuses, in 18 cities across 11 states, with sale dates from <span data-first></span> to <span data-last></span>. One row per completed sale; <code>listing_id</code> is the key. Collected in March 2026 from public property listings and not verified against county records.</p>
+          <p class="cite">College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.</p>
+          <h3>Rules used for every number</h3>
+          <ul>
+            <li><b>Price scope:</b> sales from $10,000 to $5,000,000, inclusive (<span data-outside></span> rows are outside it, including a $0 sale and sales up to $81.5 million). Q2 and Q3 also use all rows, and Q9 uses all rows with a sale date, because those questions ask for it.</li>
+            <li><b>City</b> means city and state together (18 values). <b>Campus area</b> means the <code>university</code> column (11 values), which is assigned from each home's coordinates.</li>
+            <li><b>Days on market</b> = <code>contract_date − list_date</code>, only on sales that have both dates. A blank date is never treated as zero.</li>
+            <li><b>Year and month</b> come from <code>sale_date</code>. Medians are used unless a question asks for the mean. When cities or campus areas tie, all of them are reported.</li>
+            <li>No row is removed because two sales share a street address; many are separate condo units.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Missing and impossible values</h3>
+          <ul>
+            <li><b>Dates:</b> about one sale in five has no list or contract date (mostly off-market and new-construction sales), so days on market describes listed homes only.</li>
+            <li><b>Property tax (Q6):</b> only sales with a tax amount above $0 and below 10% of the sale price, which removes blanks and obvious errors such as a $1,000,000,000 tax bill.</li>
+            <li><b>Living area:</b> 0 or blank on some rows. Price per square foot and median living area leave those rows out, and the living-area filter leaves them out once its range is narrowed.</li>
+            <li><b>Garage, basement, fireplace:</b> a blank means the feature was not reported, so the filters treat it as Unknown, not as No.</li>
+            <li><code>home_type</code> is not used, because it labels condo units as single-family homes.</li>
+          </ul>
+          <h3>Charts used for Q1–Q10</h3>
+          <ul class="chart-list">
+            <li><b>Bar chart:</b> Q1, Q4, Q5, Q6, Q7, Q8</li>
+            <li><b>Dot plot (mean vs median):</b> Q2</li>
+            <li><b>Slope chart:</b> Q3</li>
+            <li><b>Line chart:</b> Q9</li>
+            <li><b>Histogram:</b> Q10</li>
+          </ul>
+          <h3>How it was built</h3>
+          <p>Every number is computed in your browser from the dataset. The same answers were computed separately in Python (pandas) and checked against the site. Charts use Apache ECharts and the map uses Leaflet with Esri gray canvas map tiles (© Esri, © OpenStreetMap contributors). Built with a coding agent; see the <a href="https://github.com/Brian0201-C/campustown-home-sales-site">GitHub repository</a>.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -156,7 +314,13 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="js/stats.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/explore.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
