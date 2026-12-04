@@ -47,3 +47,9 @@ Copy this outline for each entry:
 - **Asked:** "繼續設計第二輪".
 - **Agent produced:** Price, budget and living-area boxes now show thousands separators and a "$" sign (typing "450,000" or "$450000" both work, and links still store plain numbers); every bar chart has a y-axis title (City or Campus area) as well as an x-axis title; bars fade the others on hover; a spinner while the data loads; "Start with Q1" and "Explore the data" buttons in the header; a footer with links to Data and methods, the GitHub repository and back to the top.
 - **Checked or changed:** Typing an exact living area such as 1,250 sq ft first got rounded to 1,300 because the slider moves in steps of 100; the agent caught this in testing and now keeps the typed value exactly while the slider only follows it. Re-ran the 200 number checks and the feature tests (filters, shared links, map, sorting, dark mode, phone width); all pass.
+
+## 2026-12-04: Design round 3 — phone navigation, selects and chart titles
+
+- **Asked:** "幫我Merge 然後設計第三輪".
+- **Agent produced:** Drop-down menus use the site's own arrow in light and dark mode instead of the browser default; on phones the two rows of Q1–Q10 links become a single "Jump to…" menu that also follows the section being read; chart titles no longer carry "(label: …)" notes, which moved to a smaller subtitle ("Bar labels: median price · number of sales"); a favicon in the browser tab; each chart has a text label for screen readers; larger labels on the Q3 slope chart on phones.
+- **Checked or changed:** Screenshots on a phone in light and dark mode and on desktop; the Jump menu scrolls to the right section and updates the address. Re-ran the 200 number checks and the feature tests; all pass, and nothing scrolls sideways at 390, 820 or 1280 px.

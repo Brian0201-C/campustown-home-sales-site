@@ -22,13 +22,18 @@
   }
   const resizeAll = () => instances.forEach((c) => c.resize());
 
-  function base(t, title, el) {
+  /* Common chart options. A subtitle, if given, explains the bar labels. */
+  function base(t, title, el, subtitle) {
+    el.setAttribute("role", "img");
+    el.setAttribute("aria-label", title + (subtitle ? ". " + subtitle : ""));
     return {
       animationDuration: 400,
       textStyle: { fontFamily: t.font, color: t.ink },
       title: {
         text: title, left: 0, top: 0,
         textStyle: { fontSize: narrow() ? 13 : 14, fontWeight: 600, color: t.ink, fontFamily: t.font, width: el.clientWidth - 8, overflow: "break", lineHeight: 18 },
+        subtext: subtitle || "", itemGap: 4,
+        subtextStyle: { fontSize: 12, color: t.muted, fontFamily: t.font, width: el.clientWidth - 8, overflow: "break", lineHeight: 16 },
       },
       tooltip: {
         backgroundColor: t.card, borderColor: t.line, borderWidth: 1, padding: [8, 12],
@@ -50,8 +55,8 @@
   function hbar(el, items, o) {
     const t = theme();
     const chart = get(el);
-    const opt = base(t, o.title, el);
-    opt.grid = { left: 8, right: narrow() ? 70 : o.labelRoom || 110, top: pad(o.yName ? 58 : 40), bottom: 44, containLabel: true };
+    const opt = base(t, o.title, el, o.subtitle);
+    opt.grid = { left: 8, right: narrow() ? 70 : o.labelRoom || 110, top: pad(40 + (o.yName ? 18 : 0) + (o.subtitle ? 20 : 0)), bottom: 44, containLabel: true };
     opt.tooltip.trigger = "item";
     opt.tooltip.formatter = (p) => items[p.dataIndex].tip;
     opt.xAxis = Object.assign(axis(t), {
