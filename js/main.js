@@ -70,6 +70,9 @@
       Insights.init(data, rows);
       Explore.init(data, rows);
       setupTheme();
+      document.querySelectorAll("input[data-num]").forEach((el) => {
+        el.addEventListener("blur", () => { el.value = F.inputNum(el.value); });
+      });
       document.body.classList.remove("is-loading");
       loading.remove();
       renderAll();

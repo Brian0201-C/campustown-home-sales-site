@@ -38,5 +38,15 @@
   };
   const shortCampus = (name) => SHORT[name] || name;
 
-  root.Fmt = { money, moneyShort, int, pct, signedPct, days, miles, sqft, esc, list, MONTHS, shortCampus };
+  /* Number boxes show thousands separators ("400,000"); these read and write them. */
+  const parseNum = (str) => {
+    const v = parseFloat(String(str).replace(/[^0-9.\-]/g, ""));
+    return Number.isFinite(v) ? v : NaN;
+  };
+  const inputNum = (v) => {
+    const n = typeof v === "number" ? v : parseNum(v);
+    return Number.isFinite(n) ? Math.round(n).toLocaleString("en-US") : "";
+  };
+
+  root.Fmt = { money, moneyShort, int, pct, signedPct, days, miles, sqft, esc, list, MONTHS, shortCampus, parseNum, inputNum };
 })(window);

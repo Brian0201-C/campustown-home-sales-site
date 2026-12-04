@@ -51,7 +51,7 @@
     const t = theme();
     const chart = get(el);
     const opt = base(t, o.title, el);
-    opt.grid = { left: 8, right: narrow() ? 70 : o.labelRoom || 110, top: pad(40), bottom: 44, containLabel: true };
+    opt.grid = { left: 8, right: narrow() ? 70 : o.labelRoom || 110, top: pad(o.yName ? 58 : 40), bottom: 44, containLabel: true };
     opt.tooltip.trigger = "item";
     opt.tooltip.formatter = (p) => items[p.dataIndex].tip;
     opt.xAxis = Object.assign(axis(t), {
@@ -60,11 +60,14 @@
     });
     opt.yAxis = Object.assign(axis(t), {
       type: "category", inverse: true, data: items.map((d) => d.name),
+      name: o.yName, nameLocation: "start", nameGap: 10,
+      nameTextStyle: { color: t.muted, fontFamily: t.font, fontSize: 12, align: "right", fontWeight: 500 },
       axisLabel: { color: t.ink, fontFamily: t.font, fontSize: narrow() ? 11 : 12 },
       splitLine: { show: false },
     });
     opt.series = [{
       type: "bar", barMaxWidth: 20,
+      emphasis: { focus: "self", label: { fontWeight: 600 } }, blur: { itemStyle: { opacity: 0.45 } },
       data: items.map((d) => ({ value: d.value, itemStyle: { color: d.color, borderRadius: d.value < 0 ? [6, 0, 0, 6] : [0, 6, 6, 0] } })),
       label: { show: true, position: "right", color: t.ink, fontFamily: t.font, fontSize: narrow() ? 10 : 12, formatter: (p) => items[p.dataIndex].label },
     }];

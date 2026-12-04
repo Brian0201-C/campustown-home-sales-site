@@ -77,6 +77,19 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
 }
 .hero h1 em { font-style: italic; color: #c9c2ff; }
 .lede { max-width: 38rem; margin: 0 0 2.4rem; color: rgba(255, 255, 255, .78); font-size: 1.08rem; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: .7rem; margin: -1rem 0 2.4rem; }
+.cta {
+  display: inline-flex; align-items: center; gap: .45rem; padding: .7rem 1.25rem; border-radius: 999px;
+  font-weight: 500; font-size: .95rem; text-decoration: none; color: #fff;
+  border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .06);
+  transition: background .15s, transform .12s, border-color .15s;
+}
+.cta:hover { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .4); }
+.cta:active { transform: translateY(1px); }
+.cta-primary { background: #fff; color: #17142f; border-color: #fff; }
+.cta-primary:hover { background: #ece9ff; border-color: #ece9ff; }
+.cta svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hero .cta:focus-visible { outline-color: #fff; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .9rem; }
 .stat {
   background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12);
@@ -116,7 +129,10 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
 
 /* ============ Sections ============ */
 main { padding: 2.5rem 1.5rem 3rem; }
-.loading { text-align: center; color: var(--muted); padding: 3rem 0; }
+.loading { display: flex; align-items: center; justify-content: center; gap: .75rem; color: var(--muted); padding: 3rem 0; }
+.spinner { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--accent-soft); border-top-color: var(--accent); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } html { scroll-behavior: auto; } }
 
 .question, .explore, .methods, .insights {
   background: var(--card);
@@ -159,6 +175,17 @@ main { padding: 2.5rem 1.5rem 3rem; }
   padding: .55rem .75rem; transition: border-color .15s, box-shadow .15s;
 }
 .qcontrols select, .qcontrols input { min-width: 10rem; max-width: 100%; }
+
+/* Number boxes with a "$" in front */
+.affix { position: relative; display: flex; min-width: 0; }
+.affix-sym { position: absolute; left: .8rem; top: 50%; transform: translateY(-50%); color: var(--muted); font-weight: 500; pointer-events: none; }
+.affix input { width: 100%; padding-left: 1.6rem !important; font-variant-numeric: tabular-nums; }
+input[data-num] { font-variant-numeric: tabular-nums; }
+.pair .affix { flex: 1 1 0; }
+.field input[type="text"] { font: inherit; font-size: .95rem; font-weight: 500; color: var(--ink); background: var(--input-bg); border: 1px solid var(--line); border-radius: 12px; padding: .55rem .75rem; width: 100%; min-width: 0; transition: border-color .15s, box-shadow .15s; }
+.pair input[type="text"] { flex: 1 1 0; width: auto; }
+.field input[type="text"]:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.field input[type="text"]:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
 .qcontrols select:hover, .qcontrols input:hover, .field select:hover, .field input[type="number"]:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
 .qcontrols select:focus-visible, .qcontrols input:focus-visible, .field select:focus-visible, .field input[type="number"]:focus-visible {
   outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft);
@@ -299,7 +326,13 @@ fieldset.field legend { padding: 0; margin-bottom: .4rem; }
 .cite { color: var(--muted); font-style: italic; }
 
 footer { color: var(--muted); font-size: .85rem; padding: .5rem 0 3rem; }
-footer .wrap { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; border-top: 1px solid var(--line); padding-top: 1.75rem; }
+.footer-inner > div { max-width: 36rem; }
+.footer-inner p { margin: 0 0 .35rem; }
+.footer-title { font-family: var(--font-head); font-size: 1.35rem; color: var(--ink); }
+.footer-links { display: flex; flex-direction: column; gap: .4rem; }
+.footer-links a { color: var(--muted); text-decoration: none; }
+.footer-links a:hover { color: var(--accent); }
 
 /* ============ Smaller screens ============ */
 @media (max-width: 860px) {

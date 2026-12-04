@@ -22,11 +22,16 @@
   </script>
 </head>
 <body class="is-loading">
-  <header class="hero">
+  <header class="hero" id="top">
     <div class="wrap">
       <p class="eyebrow">College-town home sales · 2023 to 2026</p>
       <h1>Ten questions about buying a home in a <em>college town</em></h1>
       <p class="lede">35,442 home sales around 11 university campuses, in 18 cities across 11 states. Every number on this page is computed in your browser from the dataset.</p>
+      <div class="hero-ctas">
+        <a class="cta cta-primary" href="#q1">Start with Q1
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5"/></svg></a>
+        <a class="cta" href="#explore">Explore the data</a>
+      </div>
       <div class="stats" id="key-numbers" aria-live="polite">
         <div class="stat"><b data-key="sales">–</b><span>sales in the dataset</span></div>
         <div class="stat"><b data-key="valid">–</b><span>sales with a valid price</span></div>
@@ -52,7 +57,7 @@
   </nav>
 
   <main class="wrap">
-    <p id="loading" class="loading" role="status">Loading 35,442 home sales…</p>
+    <p id="loading" class="loading" role="status"><span class="spinner" aria-hidden="true"></span>Loading 35,442 home sales…</p>
 
     <section id="q1" class="question">
       <p class="qnum">Q1</p>
@@ -119,11 +124,11 @@
       <p class="qnum">Q8</p>
       <h2>In a given price range, which city sells fastest?</h2>
       <div class="qcontrols">
-        <label>Minimum price ($)
-          <input id="q8-min" type="number" min="0" step="1000" value="200000" inputmode="numeric">
+        <label>Minimum price
+          <span class="affix"><span class="affix-sym" aria-hidden="true">$</span><input id="q8-min" type="text" inputmode="numeric" autocomplete="off" data-num></span>
         </label>
-        <label>Maximum price ($)
-          <input id="q8-max" type="number" min="0" step="1000" value="400000" inputmode="numeric">
+        <label>Maximum price
+          <span class="affix"><span class="affix-sym" aria-hidden="true">$</span><input id="q8-max" type="text" inputmode="numeric" autocomplete="off" data-num></span>
         </label>
       </div>
       <p class="answer" data-answer></p>
@@ -154,8 +159,8 @@
         <label>Campus area
           <select id="q10-campus"></select>
         </label>
-        <label>Maximum budget ($)
-          <input id="q10-budget" type="number" min="0" step="1000" value="400000" inputmode="numeric">
+        <label>Maximum budget
+          <span class="affix"><span class="affix-sym" aria-hidden="true">$</span><input id="q10-budget" type="text" inputmode="numeric" autocomplete="off" data-num></span>
         </label>
         <label>Minimum bedrooms
           <input id="q10-beds" type="number" min="0" step="1" value="3" inputmode="numeric">
@@ -206,11 +211,11 @@
           </select>
         </label>
         <fieldset class="field c3">
-          <legend>Sale price ($)</legend>
+          <legend>Sale price</legend>
           <div class="pair">
-            <input id="f-pmin" type="number" min="10000" max="5000000" step="10000" inputmode="numeric" aria-label="Minimum sale price">
+            <span class="affix"><span class="affix-sym" aria-hidden="true">$</span><input id="f-pmin" type="text" inputmode="numeric" autocomplete="off" data-num aria-label="Minimum sale price"></span>
             <span aria-hidden="true">to</span>
-            <input id="f-pmax" type="number" min="10000" max="5000000" step="10000" inputmode="numeric" aria-label="Maximum sale price">
+            <span class="affix"><span class="affix-sym" aria-hidden="true">$</span><input id="f-pmax" type="text" inputmode="numeric" autocomplete="off" data-num aria-label="Maximum sale price"></span>
           </div>
           <p class="field-hint">$10,000 to $5,000,000, both included.</p>
         </fieldset>
@@ -222,9 +227,9 @@
             <input id="f-sq-hi" type="range" min="0" step="100" aria-label="Maximum living area, slider">
           </div>
           <div class="pair">
-            <input id="f-sqmin" type="number" min="0" step="100" inputmode="numeric" aria-label="Minimum living area in square feet">
+            <input id="f-sqmin" type="text" inputmode="numeric" autocomplete="off" data-num aria-label="Minimum living area in square feet">
             <span aria-hidden="true">to</span>
-            <input id="f-sqmax" type="number" min="0" step="100" inputmode="numeric" aria-label="Maximum living area in square feet">
+            <input id="f-sqmax" type="text" inputmode="numeric" autocomplete="off" data-num aria-label="Maximum living area in square feet">
           </div>
           <p class="field-hint">0 to <span id="f-sq-max-label"></span> sq ft. Narrowing the range leaves out sales with no living area recorded.</p>
         </fieldset>
@@ -330,8 +335,16 @@
   </main>
 
   <footer>
-    <div class="wrap">
-      <p>Data: College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.</p>
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-title">College-Town Home Sales</p>
+        <p>Data: College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.</p>
+      </div>
+      <nav class="footer-links" aria-label="More">
+        <a href="#methods">Data and methods</a>
+        <a href="https://github.com/Brian0201-C/campustown-home-sales-site">GitHub repository</a>
+        <a href="#top">Back to top ↑</a>
+      </nav>
     </div>
   </footer>
 
