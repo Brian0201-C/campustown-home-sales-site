@@ -66,18 +66,20 @@
     f.area = parseArea($("f-area").value);
     f.year = $("f-year").value === "all" ? null : +$("f-year").value;
     f.beds = $("f-beds").value === "any" ? null : $("f-beds").value;
-    const pmin = parseFloat($("f-pmin").value), pmax = parseFloat($("f-pmax").value);
+    const pmin = F.parseNum($("f-pmin").value), pmax = F.parseNum($("f-pmax").value);
     f.pmin = Math.max(S.PRICE_MIN, Number.isFinite(pmin) ? pmin : S.PRICE_MIN);
     f.pmax = Math.min(S.PRICE_MAX, Number.isFinite(pmax) ? pmax : S.PRICE_MAX);
-    f.sqmin = +$("f-sqmin").value;
-    f.sqmax = +$("f-sqmax").value;
+    f.sqmin = sq.lo;
+    f.sqmax = sq.hi;
     for (const [k] of FEATURES) f[k] = $("f-" + k).value;
   }
+
+  const raw = (input) => { const v = F.parseNum(input.value); return Number.isFinite(v) ? v : ""; };
 
   function saveControls() {
     U.set({
       area: $("f-area").value, year: $("f-year").value, beds: $("f-beds").value,
-      pmin: $("f-pmin").value, pmax: $("f-pmax").value, sqmin: $("f-sqmin").value, sqmax: $("f-sqmax").value,
+      pmin: raw($("f-pmin")), pmax: raw($("f-pmax")), sqmin: sq.lo, sqmax: sq.hi,
       gar: f.gar, bas: f.bas, fp: f.fp,
       cmpa: $("cmp-a").value, cmpb: $("cmp-b").value, sort: sort.key, dir: sort.dir,
     }, DEFAULTS);
@@ -87,8 +89,8 @@
     $("f-area").value = parseArea(v.area).type === "all" ? "all" : v.area;
     $("f-year").value = [...$("f-year").options].some((o) => o.value === String(v.year)) ? v.year : "all";
     $("f-beds").value = [...$("f-beds").options].some((o) => o.value === String(v.beds)) ? v.beds : "any";
-    $("f-pmin").value = v.pmin;
-    $("f-pmax").value = v.pmax;
+    $("f-pmin").value = F.inputNum(v.pmin);
+    $("f-pmax").value = F.inputNum(v.pmax);
     setSqft(+v.sqmin, +v.sqmax);
     for (const [k] of FEATURES) $("f-" + k).value = ["any", "yes", "no", "unknown"].includes(v[k]) ? v[k] : "any";
     if (v.cmpa && parseArea(v.cmpa).type !== "all") $("cmp-a").value = v.cmpa;
@@ -96,12 +98,14 @@
   }
 
   // ---------- living-area range: slider and number inputs kept in step ----------
+  const sq = { lo: 0, hi: 0 };
   function setSqft(lo, hi) {
     lo = Math.max(0, Math.min(Number.isFinite(lo) ? lo : 0, SQ_MAX));
     hi = Math.max(0, Math.min(Number.isFinite(hi) ? hi : SQ_MAX, SQ_MAX));
     if (lo > hi) [lo, hi] = [hi, lo];
+    sq.lo = lo; sq.hi = hi;   // exact values; the slider itself moves in steps of 100
     $("f-sq-lo").value = lo; $("f-sq-hi").value = hi;
-    $("f-sqmin").value = lo; $("f-sqmax").value = hi;
+    $("f-sqmin").value = F.inputNum(lo); $("f-sqmax").value = F.inputNum(hi);
     const fill = $("f-sq-fill");
     fill.style.left = (lo / SQ_MAX) * 100 + "%";
     fill.style.right = (100 - (hi / SQ_MAX) * 100) + "%";
@@ -119,7 +123,7 @@
     };
     lo.addEventListener("input", () => fromSliders(lo));
     hi.addEventListener("input", () => fromSliders(hi));
-    const fromInputs = () => { setSqft(parseFloat($("f-sqmin").value), parseFloat($("f-sqmax").value)); onChange(); };
+    const fromInputs = () => { setSqft(F.parseNum($("f-sqmin").value), F.parseNum($("f-sqmax").value)); onChange(); };
     $("f-sqmin").addEventListener("change", fromInputs);
     $("f-sqmax").addEventListener("change", fromInputs);
   }
@@ -328,7 +332,7 @@
     $("cmp-b").innerHTML = areaOptions(false);
     const years = [...new Set(valid.map((x) => x.y).filter(Boolean))].sort();
     $("f-year").innerHTML = '<option value="all">All years</option>' + years.map((y) => `<option value="${y}">${y}</option>`).join("");
-    for (const id of ["f-sq-lo", "f-sq-hi", "f-sqmin", "f-sqmax"]) $(id).max = SQ_MAX;
+    for (const id of ["f-sq-lo", "f-sq-hi"]) $(id).max = SQ_MAX;
     $("f-sq-max-label").textContent = int(SQ_MAX);
 
     const saved = {};

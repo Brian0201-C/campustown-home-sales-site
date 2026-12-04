@@ -36,7 +36,7 @@
     const opt = C.base(t, "Median days on market by campus area, two ways of handling blank dates", node);
     const names = r.by.map((d) => F.shortCampus(campus(d.u)));
     opt.legend = { top: C.narrow() ? 42 : 24, left: 0, textStyle: { color: t.muted, fontFamily: t.font }, itemWidth: 14, itemHeight: 10 };
-    opt.grid = { left: 8, right: C.narrow() ? 40 : 56, top: C.narrow() ? 82 : 64, bottom: 44, containLabel: true };
+    opt.grid = { left: 8, right: C.narrow() ? 40 : 56, top: C.narrow() ? 100 : 82, bottom: 44, containLabel: true };
     opt.tooltip.trigger = "axis";
     opt.tooltip.axisPointer = { type: "shadow", shadowStyle: { color: t.line, opacity: 0.35 } };
     opt.tooltip.formatter = (ps) => {
@@ -44,7 +44,7 @@
       return `<b>${esc(campus(d.u))}</b><br>Missing a date: ${pct(d.missing)} of ${int(d.n)} sales<br>Blanks left out: ${days(d.med)} (rank ${d.rank} of ${total} slowest)<br>Blanks as 0 days: ${days(d.med0)} (rank ${d.rank0})`;
     };
     opt.xAxis = Object.assign(C.axis(t), { type: "value", name: "Median days on market", nameLocation: "middle", nameGap: 30 });
-    opt.yAxis = Object.assign(C.axis(t), { type: "category", inverse: true, data: names, axisLabel: { color: t.ink, fontSize: C.narrow() ? 11 : 12 }, splitLine: { show: false } });
+    opt.yAxis = Object.assign(C.axis(t), { type: "category", inverse: true, data: names, name: "Campus area", nameLocation: "start", nameGap: 10, nameTextStyle: { color: t.muted, fontFamily: t.font, fontSize: 12, align: "right", fontWeight: 500 }, axisLabel: { color: t.ink, fontSize: C.narrow() ? 11 : 12 }, splitLine: { show: false } });
     const label = { show: true, position: "right", color: t.ink, fontSize: C.narrow() ? 9 : 11, formatter: (p) => (Number.isInteger(p.value) ? p.value : p.value.toFixed(1)) };
     opt.series = [
       { type: "bar", name: "Blanks left out (used on this site)", barGap: "15%", barMaxWidth: 12, itemStyle: { color: t.accent, borderRadius: [0, 5, 5, 0] }, label, data: r.by.map((d) => d.med) },

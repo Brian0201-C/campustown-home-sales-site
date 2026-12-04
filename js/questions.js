@@ -28,7 +28,7 @@
       color: top.includes(d) ? t.accent : t.neutral,
       label: C.narrow() ? moneyShort(d.median) : money(d.median),
       tip: `<b>${esc(city(d.c))}</b><br>Median sale price: ${money(d.median)}<br>Sales: ${int(d.n)}`,
-    })), { title: "Median sale price by city", xName: "Median sale price", axisFormat: moneyShort });
+    })), { title: "Median sale price by city", xName: "Median sale price", yName: "City", axisFormat: moneyShort });
   }
 
   function renderQ2() {
@@ -45,7 +45,7 @@
     const opt = C.base(t, "Mean vs median sale price by city (all rows)", node);
     const isAns = (d) => r.answer.includes(d);
     opt.legend = { top: C.narrow() ? 42 : 0, right: 0, textStyle: { color: t.muted, fontFamily: t.font }, data: ["Median", "Mean"] };
-    opt.grid = { left: 8, right: C.narrow() ? 56 : 70, top: C.narrow() ? 76 : 44, bottom: 44, containLabel: true };
+    opt.grid = { left: 8, right: C.narrow() ? 56 : 70, top: C.narrow() ? 92 : 62, bottom: 44, containLabel: true };
     opt.tooltip.trigger = "axis";
     opt.tooltip.axisPointer = { type: "shadow", shadowStyle: { color: t.line, opacity: 0.35 } };
     opt.tooltip.formatter = (ps) => {
@@ -53,7 +53,7 @@
       return `<b>${esc(city(d.c))}</b><br>Mean: ${money(d.mean)}<br>Median: ${money(d.median)}<br>Gap: ${pct(d.gap)} above the median<br>Sales: ${int(d.n)}`;
     };
     opt.xAxis = Object.assign(C.axis(t), { type: "value", scale: true, name: "Sale price", nameLocation: "middle", nameGap: 30, axisLabel: { color: t.muted, formatter: moneyShort, hideOverlap: true } });
-    opt.yAxis = Object.assign(C.axis(t), { type: "category", inverse: true, data: r.by.map((d) => city(d.c)), axisLabel: { color: t.ink, fontSize: C.narrow() ? 11 : 12 }, splitLine: { show: false } });
+    opt.yAxis = Object.assign(C.axis(t), { type: "category", inverse: true, data: r.by.map((d) => city(d.c)), name: "City", nameLocation: "start", nameGap: 10, nameTextStyle: { color: t.muted, fontFamily: t.font, fontSize: 12, align: "right", fontWeight: 500 }, axisLabel: { color: t.ink, fontSize: C.narrow() ? 11 : 12 }, splitLine: { show: false } });
     opt.series = [
       {
         type: "custom", name: "gap", silent: true, z: 1,
@@ -127,7 +127,7 @@
       color: top.includes(d) ? t.accent : d.change < 0 ? t.accent2 : t.neutral,
       label: signedPct(d.change),
       tip: `<b>${esc(campus(d.u))}</b><br>2024 median: ${money(d.m24)}<br>2025 median: ${money(d.m25)}<br>Change: ${signedPct(d.change)}`,
-    })), { title: "Change in median sale price, 2024 to 2025", xName: "Percent change", axisFormat: (v) => v + "%", labelRoom: 70 });
+    })), { title: "Change in median sale price, 2024 to 2025", xName: "Percent change", yName: "Campus area", axisFormat: (v) => v + "%", labelRoom: 70 });
   }
 
   function renderQ5() {
@@ -142,7 +142,7 @@
       color: r.slowest.includes(d) ? t.accent : r.fastest.includes(d) ? t.accent2 : t.neutral,
       label: days(d.median),
       tip: `<b>${esc(campus(d.u))}</b><br>Median days on market: ${days(d.median)}<br>Sales with both dates: ${int(d.n)}`,
-    })), { title: "Median days on market by campus area", xName: "Median days on market", axisFormat: (v) => v, labelRoom: 80 });
+    })), { title: "Median days on market by campus area", xName: "Median days on market", yName: "Campus area", axisFormat: (v) => v, labelRoom: 80 });
   }
 
   function renderQ6() {
@@ -157,13 +157,13 @@
       color: r.highest.includes(d) ? t.accent : r.lowest.includes(d) ? t.accent2 : t.neutral,
       label: pct(d.burden, 2),
       tip: `<b>${esc(campus(d.u))}</b><br>Total tax: ${money(d.tax)}<br>Total sale price: ${money(d.price)}<br>Tax burden: ${pct(d.burden, 2)}<br>Sales used: ${int(d.n)}`,
-    })), { title: "Annual property tax as a share of sale price", xName: "Total tax ÷ total sale price", axisFormat: (v) => v + "%", labelRoom: 70 });
+    })), { title: "Annual property tax as a share of sale price", xName: "Total tax ÷ total sale price", yName: "Campus area", axisFormat: (v) => v + "%", labelRoom: 70 });
   }
 
   // ---------- Q7 to Q10: visitor settings ----------
   const $ = (id) => document.getElementById(id);
   const num = (input, fallback) => {
-    const v = parseFloat(input.value);
+    const v = F.parseNum(input.value);
     return Number.isFinite(v) ? v : fallback;
   };
 
@@ -186,7 +186,7 @@
       color: r.answer.includes(d) ? t.accent : t.neutral,
       label: `${C.narrow() ? moneyShort(d.median) : money(d.median)} · ${int(d.n)}`,
       tip: `<b>${esc(city(d.c))}</b><br>Median sale price: ${money(d.median)}<br>Sales with ${label}: ${int(d.n)}`,
-    })), { title: `Median sale price, ${label} (label: price · number of sales)`, xName: "Median sale price", axisFormat: moneyShort, labelRoom: 150 });
+    })), { title: `Median sale price, ${label} (label: price · number of sales)`, xName: "Median sale price", yName: "City", axisFormat: moneyShort, labelRoom: 150 });
   }
 
   function renderQ8() {
@@ -212,7 +212,7 @@
       color: r.answer.includes(d) ? t.accent : t.neutral,
       label: `${days(d.median)} · ${int(d.n)}`,
       tip: `<b>${esc(city(d.c))}</b><br>Median days on market: ${days(d.median)}<br>Sales used: ${int(d.n)}`,
-    })), { title: "Median days on market (label: days · number of sales)", xName: "Median days on market", axisFormat: (v) => v, labelRoom: 120 });
+    })), { title: "Median days on market (label: days · number of sales)", xName: "Median days on market", yName: "City", axisFormat: (v) => v, labelRoom: 120 });
   }
 
   function renderQ9() {
@@ -273,12 +273,14 @@
     sel.innerHTML = options.map((o) => `<option value="${o.value}"${String(o.value) === String(selected) ? " selected" : ""}>${esc(o.label)}</option>`).join("");
   }
 
+  const raw = (input) => { const v = F.parseNum(input.value); return Number.isFinite(v) ? v : ""; };
+
   function save() {
     U.set({
       q7b: $("q7-beds").value,
-      q8min: $("q8-min").value, q8max: $("q8-max").value,
+      q8min: raw($("q8-min")), q8max: raw($("q8-max")),
       q9c: city(+$("q9-city").value), q9y: $("q9-year").value,
-      q10u: campus(+$("q10-campus").value), q10b: $("q10-budget").value, q10m: $("q10-beds").value,
+      q10u: campus(+$("q10-campus").value), q10b: raw($("q10-budget")), q10m: $("q10-beds").value,
     }, DEFAULTS);
   }
 
@@ -287,8 +289,8 @@
     const q7b = U.get("q7b", DEFAULTS.q7b);
     fillSelect($("q7-beds"), bedValues.map((b) => ({ value: b, label: String(b) })), bedValues.includes(+q7b) ? q7b : DEFAULTS.q7b);
 
-    $("q8-min").value = U.get("q8min", DEFAULTS.q8min);
-    $("q8-max").value = U.get("q8max", DEFAULTS.q8max);
+    $("q8-min").value = F.inputNum(U.get("q8min", DEFAULTS.q8min));
+    $("q8-max").value = F.inputNum(U.get("q8max", DEFAULTS.q8max));
 
     const cityIx = (name) => data.cities.findIndex((c) => c.name === name);
     const savedCity = cityIx(U.get("q9c", DEFAULTS.q9c));
@@ -301,7 +303,7 @@
     const savedCampus = data.campuses.indexOf(U.get("q10u", DEFAULTS.q10u));
     fillSelect($("q10-campus"), data.campuses.map((c, i) => ({ value: i, label: c })).sort((a, b) => a.label.localeCompare(b.label)),
       savedCampus >= 0 ? savedCampus : data.campuses.indexOf(DEFAULTS.q10u));
-    $("q10-budget").value = U.get("q10b", DEFAULTS.q10b);
+    $("q10-budget").value = F.inputNum(U.get("q10b", DEFAULTS.q10b));
     $("q10-beds").value = U.get("q10m", DEFAULTS.q10m);
 
     const wire = (ids, fn) => {
