@@ -90,6 +90,20 @@ out["Q6"] = {"highest": ties(tb.burden_pct.round(10), "max"), "lowest": ties(tb.
              "by_campus": tb.to_dict(orient="index")}
 
 
+# P1. Days on market: blank dates left out (the site's rule) vs counted as 0 days
+pv = valid.assign(dom0=valid.dom.fillna(0))
+p1 = pv.groupby("university").agg(n=("listing_id", "size"), both=("dom", "count"), med=("dom", "median"), med0=("dom0", "median"))
+p1["missing_pct"] = (1 - p1.both / p1.n) * 100
+p1["rank"] = p1.med.rank(ascending=False, method="min").astype(int)
+p1["rank0"] = p1.med0.rank(ascending=False, method="min").astype(int)
+out["P1"] = {
+    "overall": {"n": int(len(pv)), "both": int(pv.dom.count()), "med": float(pv.dom.median()), "med0": float(pv.dom0.median()),
+                "mean": float(pv.dom.mean()), "mean0": float(pv.dom0.mean())},
+    "fastest": ties(p1.med, "min"), "fastest0": ties(p1.med0, "min"),
+    "by_campus": p1.to_dict(orient="index"),
+}
+
+
 # Interactive questions: example settings, used to check the site's in-browser calculations
 def q7(beds):
     s = valid[valid.beds == beds].groupby("city_state").sale_price.agg(["median", "size"])

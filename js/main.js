@@ -18,6 +18,7 @@
 
   function renderAll() {
     Questions.render();
+    Insights.render();
     Explore.render();
     C.resizeAll();
     Explore.resize();
@@ -66,6 +67,7 @@
       const rows = S.expandRows(data);
       renderKeyNumbers(data, rows);
       Questions.init(data, rows);
+      Insights.init(data, rows);
       Explore.init(data, rows);
       setupTheme();
       document.body.classList.remove("is-loading");

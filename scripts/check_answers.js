@@ -66,5 +66,17 @@ for (const e of ref.examples.Q10) {
   check(`Q10 ${e.campus} ${e.budget} ${e.min_beds}`, [r.median, r.n], [e.median_miles, e.sales]);
 }
 
+const p = S.p1(rows);
+check("P1 overall [both, med, med0]", [p.both, p.med, p.med0], [ref.P1.overall.both, ref.P1.overall.med, ref.P1.overall.med0]);
+check("P1 overall mean", p.mean, ref.P1.overall.mean);
+check("P1 overall mean0", p.mean0, ref.P1.overall.mean0);
+check("P1 fastest", names(p.fastest, (d) => camp(d.u)), ref.P1.fastest);
+check("P1 fastest0", names(p.fastest0, (d) => camp(d.u)), ref.P1.fastest0);
+for (const d of p.by) {
+  const e = ref.P1.by_campus[camp(d.u)];
+  check(`P1 ${camp(d.u)} [med, med0, rank, rank0]`, [d.med, d.med0, d.rank, d.rank0], [e.med, e.med0, e.rank, e.rank0]);
+  check(`P1 ${camp(d.u)} missing %`, d.missing, e.missing_pct);
+}
+
 console.log(failures ? `\n${failures} check(s) failed` : "\nAll checks passed");
 process.exit(failures ? 1 : 0);

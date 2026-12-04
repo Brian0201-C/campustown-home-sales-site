@@ -118,7 +118,7 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
 main { padding: 2.5rem 1.5rem 3rem; }
 .loading { text-align: center; color: var(--muted); padding: 3rem 0; }
 
-.question, .explore, .methods {
+.question, .explore, .methods, .insights {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -131,7 +131,7 @@ main { padding: 2.5rem 1.5rem 3rem; }
   display: inline-flex; align-items: center; margin: 0; padding: .22rem .7rem; border-radius: 999px;
   background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: .76rem; letter-spacing: .05em;
 }
-.question h2, .explore h2, .methods h2 {
+.question h2, .explore h2, .methods h2, .insights h2 {
   font-family: var(--font-head); font-weight: 400; letter-spacing: -.01em;
   font-size: clamp(1.6rem, 3.2vw, 2.15rem); line-height: 1.12; margin: .6rem 0 .9rem;
 }
@@ -163,6 +163,16 @@ main { padding: 2.5rem 1.5rem 3rem; }
 .qcontrols select:focus-visible, .qcontrols input:focus-visible, .field select:focus-visible, .field input[type="number"]:focus-visible {
   outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft);
 }
+
+/* ============ Insights ============ */
+.insight { border-top: 1px solid var(--line); padding-top: 1.4rem; margin-top: 1.2rem; }
+.insight:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+.insight h3 { display: flex; align-items: center; gap: .6rem; font-family: var(--font-head); font-weight: 400; font-size: clamp(1.3rem, 2.4vw, 1.6rem); line-height: 1.2; margin: 0 0 .8rem; }
+.pnum { flex: none; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-body); font-size: .74rem; font-weight: 600; letter-spacing: .04em; color: #fff; background: var(--accent); border-radius: 999px; padding: .2rem .55rem; }
+.insight-text { max-width: 46rem; }
+.insight-text p { margin: 0 0 .85rem; font-size: 1rem; line-height: 1.7; }
+.insight-text strong { color: var(--accent); font-weight: 600; }
+.insight-text code { font-size: .85em; background: var(--bg); border: 1px solid var(--line); padding: .05rem .35rem; border-radius: 6px; }
 
 /* ============ Explore ============ */
 .section-intro { color: var(--muted); margin: 0 0 1.5rem; max-width: 50rem; }
@@ -305,7 +315,7 @@ footer .wrap { border-top: 1px solid var(--line); padding-top: 1.5rem; }
   .wrap, main { padding-left: .9rem; padding-right: .9rem; }
   .hero { padding: 3rem 0 2.2rem; }
   .stat b { font-size: 1.5rem; }
-  .question, .explore, .methods { padding: 1.3rem 1rem 1rem; border-radius: 18px; }
+  .question, .explore, .methods, .insights { padding: 1.3rem 1rem 1rem; border-radius: 18px; }
   .answer { font-size: 1rem; padding-left: .8rem; }
   .qcontrols label { flex: 1 1 100%; }
   .qcontrols select, .qcontrols input { width: 100%; }
