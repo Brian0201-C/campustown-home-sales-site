@@ -174,7 +174,30 @@
     return { n: keep.length, median: median(miles), miles };
   }
 
-  const api = { PRICE_MIN, PRICE_MAX, isValidPrice, median, mean, groupBy, best, expandRows, q1, q2, q3, q4, q5, q6, q7, q8, q9, q10 };
+  // P1. Days on market with blank dates left out (the site's rule) vs counted as 0 days
+  function p1(rows) {
+    const valid = rows.filter((r) => isValidPrice(r.p));
+    const g = groupBy(valid, (r) => r.u);
+    const rankOf = (list, key) => new Map(list.map((d) => [d.u, 1 + list.filter((o) => o[key] > d[key]).length]));
+    const by = [...g].map(([u, rs]) => {
+      const kept = rs.filter((r) => r.dom !== null).map((r) => r.dom);
+      const zero = rs.map((r) => (r.dom === null ? 0 : r.dom));
+      return { u, n: rs.length, both: kept.length, missing: (1 - kept.length / rs.length) * 100, med: median(kept), med0: median(zero) };
+    });
+    const r1 = rankOf(by, "med"), r0 = rankOf(by, "med0");
+    by.forEach((d) => { d.rank = r1.get(d.u); d.rank0 = r0.get(d.u); });
+    by.sort((a, b) => b.med - a.med);
+    const kept = valid.filter((r) => r.dom !== null).map((r) => r.dom);
+    const zero = valid.map((r) => (r.dom === null ? 0 : r.dom));
+    return {
+      by, n: valid.length, both: kept.length, missing: (1 - kept.length / valid.length) * 100,
+      med: median(kept), med0: median(zero), mean: mean(kept), mean0: mean(zero),
+      fastest: best(by, "med", "min"), fastest0: best(by, "med0", "min"),
+      biggestMove: by.slice().sort((a, b) => Math.abs(b.rank0 - b.rank) - Math.abs(a.rank0 - a.rank))[0],
+    };
+  }
+
+  const api = { PRICE_MIN, PRICE_MAX, isValidPrice, median, mean, groupBy, best, expandRows, q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, p1 };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Stats = api;
 })(typeof window !== "undefined" ? window : globalThis);

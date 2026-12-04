@@ -493,6 +493,126 @@
    }
   }
  },
+ "P1": {
+  "overall": {
+   "n": 35371,
+   "both": 28028,
+   "med": 11.0,
+   "med0": 6.0,
+   "mean": 33.92065077779363,
+   "mean0": 26.878742472647083
+  },
+  "fastest": [
+   "University of Illinois Urbana-Champaign",
+   "University of Michigan",
+   "University of Virginia",
+   "University of Wisconsin-Madison"
+  ],
+  "fastest0": [
+   "The University of Iowa"
+  ],
+  "by_campus": {
+   "Purdue University": {
+    "n": 4612,
+    "both": 3896,
+    "med": 10.0,
+    "med0": 5.0,
+    "missing_pct": 15.52471812662619,
+    "rank": 5,
+    "rank0": 6
+   },
+   "The Pennsylvania State University": {
+    "n": 1348,
+    "both": 908,
+    "med": 8.0,
+    "med0": 4.0,
+    "missing_pct": 32.64094955489614,
+    "rank": 7,
+    "rank0": 10
+   },
+   "The University of Iowa": {
+    "n": 1909,
+    "both": 1248,
+    "med": 23.5,
+    "med0": 3.0,
+    "missing_pct": 34.625458355159765,
+    "rank": 3,
+    "rank0": 11
+   },
+   "The University of North Carolina at Chapel Hill": {
+    "n": 3002,
+    "both": 2408,
+    "med": 10.0,
+    "med0": 6.0,
+    "missing_pct": 19.786808794137244,
+    "rank": 5,
+    "rank0": 4
+   },
+   "University of California, Davis": {
+    "n": 941,
+    "both": 792,
+    "med": 11.0,
+    "med0": 8.0,
+    "missing_pct": 15.83421891604676,
+    "rank": 4,
+    "rank0": 3
+   },
+   "University of Florida": {
+    "n": 5619,
+    "both": 4505,
+    "med": 25.0,
+    "med0": 14.0,
+    "missing_pct": 19.825591742302905,
+    "rank": 2,
+    "rank0": 2
+   },
+   "University of Georgia": {
+    "n": 2805,
+    "both": 2278,
+    "med": 27.0,
+    "med0": 17.0,
+    "missing_pct": 18.787878787878785,
+    "rank": 1,
+    "rank0": 1
+   },
+   "University of Illinois Urbana-Champaign": {
+    "n": 3663,
+    "both": 2868,
+    "med": 7.0,
+    "med0": 5.0,
+    "missing_pct": 21.7035217035217,
+    "rank": 8,
+    "rank0": 6
+   },
+   "University of Michigan": {
+    "n": 3007,
+    "both": 2448,
+    "med": 7.0,
+    "med0": 5.0,
+    "missing_pct": 18.589956767542404,
+    "rank": 8,
+    "rank0": 6
+   },
+   "University of Virginia": {
+    "n": 2759,
+    "both": 2049,
+    "med": 7.0,
+    "med0": 5.0,
+    "missing_pct": 25.733961580282717,
+    "rank": 8,
+    "rank0": 6
+   },
+   "University of Wisconsin-Madison": {
+    "n": 5706,
+    "both": 4628,
+    "med": 7.0,
+    "med0": 6.0,
+    "missing_pct": 18.892393971258326,
+    "rank": 8,
+    "rank0": 4
+   }
+  }
+ },
  "examples": {
   "Q7": [
    {
