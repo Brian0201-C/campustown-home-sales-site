@@ -3,201 +3,160 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>College-Town Home Prices</title>
-  <meta name="description" content="How home prices, price per square foot and days on market compare across 18 college towns, from the College-town home sales dataset.">
+  <title>College-Town Home Sales: Ten Questions Answered</title>
+  <meta name="description" content="Ten business questions about 35,442 home sales in 18 college towns, each answered with a chart computed from the College-town home sales dataset.">
   <link rel="icon" href="data:,">
-  <style>
-    :root {
-      --bg: #f6f4ef; --card: #ffffff; --ink: #1d2733; --muted: #5d6875;
-      --line: #e2ddd3; --accent: #e8590c; --bar: #9fb3c8; --navy: #13294b;
-      color-scheme: light;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.5; }
-    header { background: var(--navy); color: #fff; padding: 3rem 1rem 2.5rem; }
-    .wrap { max-width: 60rem; margin: 0 auto; padding: 0 1rem; }
-    header .eyebrow { letter-spacing: .12em; text-transform: uppercase; font-size: .75rem; opacity: .75; margin: 0; }
-    header h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.1; margin: .4rem 0 .8rem; }
-    header p { max-width: 40rem; margin: 0; opacity: .9; }
-    main { padding: 2rem 0 3rem; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .75rem; margin-bottom: 1.5rem; }
-    .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; }
-    .stat b { display: block; font-size: 1.6rem; }
-    .stat span { color: var(--muted); font-size: .85rem; }
-    section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem; }
-    h2 { margin: 0 0 .25rem; font-size: 1.25rem; }
-    .sub { color: var(--muted); margin: 0 0 1rem; font-size: .92rem; }
-    .controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
-    .controls button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: .35rem .85rem; font: inherit; font-size: .88rem; cursor: pointer; color: var(--ink); }
-    .controls button[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .bars { display: grid; gap: .3rem; }
-    .row { display: grid; grid-template-columns: 9.5rem 1fr 5.5rem; align-items: center; gap: .5rem; font-size: .88rem; }
-    .row .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .track, .fill { display: block; }
-    .track { height: 1.1rem; background: #f0ede6; border-radius: 4px; overflow: hidden; }
-    .fill { height: 100%; background: var(--bar); border-radius: 4px; transition: width .4s; }
-    .row.uiuc .fill { background: var(--accent); }
-    .row.uiuc .name { font-weight: 700; }
-    .row .val { text-align: right; font-variant-numeric: tabular-nums; }
-    .legend { font-size: .82rem; color: var(--muted); margin-top: .75rem; }
-    .legend i { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; background: var(--accent); vertical-align: -1px; margin-right: .3rem; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: .88rem; min-width: 36rem; }
-    th, td { padding: .55rem .5rem; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
-    th:first-child, td:first-child { text-align: left; }
-    th { cursor: pointer; user-select: none; color: var(--muted); font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
-    th.sorted::after { content: " ▾"; }
-    th.sorted.asc::after { content: " ▴"; }
-    tr.uiuc td { background: #fff4ec; }
-    tr.uiuc td:first-child { font-weight: 700; }
-    .note { font-size: .88rem; color: var(--muted); }
-    .note li { margin-bottom: .35rem; }
-    footer { font-size: .82rem; color: var(--muted); padding-bottom: 2rem; }
-    @media (max-width: 34rem) { .row { grid-template-columns: 7rem 1fr 4.8rem; font-size: .8rem; } }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header>
+  <header class="hero">
     <div class="wrap">
-      <p class="eyebrow">College-town home sales</p>
-      <h1>Is Champaign–Urbana a bargain among college towns?</h1>
-      <p>Compare home prices, price per square foot and how fast homes sell across 18 cities near 11 university campuses. Champaign, Urbana and Savoy (University of Illinois) are highlighted.</p>
+      <p class="eyebrow">College-town home sales · 2023 to 2026</p>
+      <h1>Ten questions about buying a home in a college town</h1>
+      <p class="lede">35,442 home sales around 11 university campuses, in 18 cities across 11 states. Every number on this page is computed in your browser from the dataset.</p>
+      <div class="stats" id="key-numbers" aria-live="polite">
+        <div class="stat"><b data-key="sales">–</b><span>sales in the dataset</span></div>
+        <div class="stat"><b data-key="valid">–</b><span>sales with a valid price</span></div>
+        <div class="stat"><b data-key="median">–</b><span>median sale price</span></div>
+        <div class="stat"><b data-key="cities">–</b><span>cities · 11 campus areas</span></div>
+      </div>
     </div>
   </header>
 
+  <nav class="toc" aria-label="Questions">
+    <div class="wrap">
+      <a href="#q1">Q1</a><a href="#q2">Q2</a><a href="#q3">Q3</a><a href="#q4">Q4</a><a href="#q5">Q5</a>
+      <a href="#q6">Q6</a><a href="#q7">Q7</a><a href="#q8">Q8</a><a href="#q9">Q9</a><a href="#q10">Q10</a>
+    </div>
+  </nav>
+
   <main class="wrap">
-    <div class="stats" id="stats"></div>
+    <p id="loading" class="loading" role="status">Loading 35,442 home sales…</p>
 
-    <section>
-      <h2 id="chart-title">Median sale price by city</h2>
-      <p class="sub">Pick a measure. Bars are sorted from highest to lowest.</p>
-      <div class="controls" role="group" aria-label="Measure">
-        <button data-m="median_price" aria-pressed="true">Median price</button>
-        <button data-m="median_ppsf" aria-pressed="false">Price per sq ft</button>
-        <button data-m="median_dom" aria-pressed="false">Days on market</button>
-      </div>
-      <div class="bars" id="bars"></div>
-      <p class="legend"><i></i>University of Illinois Urbana-Champaign area</p>
+    <section id="q1" class="question">
+      <p class="qnum">Q1</p>
+      <h2>Which city has the highest median sale price?</h2>
+      <p class="answer" data-answer></p>
+      <div class="chart" data-chart style="height:560px"></div>
+      <p class="note">Median sale price of every city, sales from $10,000 to $5,000,000.</p>
     </section>
 
-    <section>
-      <h2>All cities</h2>
-      <p class="sub">Click a column heading to sort.</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr>
-            <th data-k="city">City</th>
-            <th data-k="sales">Sales</th>
-            <th data-k="median_price" class="sorted">Median price</th>
-            <th data-k="median_ppsf">$ / sq ft</th>
-            <th data-k="median_sqft">Median sq ft</th>
-            <th data-k="median_dom">Days on market</th>
-            <th data-k="median_year_built">Median year built</th>
-          </tr></thead>
-          <tbody id="tbody"></tbody>
-        </table>
-      </div>
+    <section id="q2" class="question">
+      <p class="qnum">Q2</p>
+      <h2>Which city's mean sale price is furthest above its median?</h2>
+      <p class="answer" data-answer></p>
+      <div class="chart" data-chart style="height:600px"></div>
+      <p class="note">All rows, with no price rule. Gap = (mean − median) ÷ median. Cities are sorted by the gap.</p>
     </section>
 
-    <section>
-      <h2>How the numbers are calculated</h2>
-      <ul class="note" id="rules"></ul>
+    <section id="q3" class="question">
+      <p class="qnum">Q3</p>
+      <h2>Does the price rule change how cities rank by mean price?</h2>
+      <p class="answer" data-answer></p>
+      <div class="chart" data-chart style="height:620px"></div>
+      <p class="note">Rank 1 is the highest mean sale price. Left: all rows. Right: sales from $10,000 to $5,000,000 only. Highlighted lines change rank.</p>
+    </section>
+
+    <section id="q4" class="question">
+      <p class="qnum">Q4</p>
+      <h2>How did each campus area's median price change from 2024 to 2025?</h2>
+      <p class="answer" data-answer></p>
+      <div class="chart" data-chart style="height:460px"></div>
+      <p class="note">Percent change in median sale price, by year of sale_date, sales from $10,000 to $5,000,000.</p>
+    </section>
+
+    <section id="q5" class="question">
+      <p class="qnum">Q5</p>
+      <h2>Which campus areas sell fastest and slowest?</h2>
+      <p class="answer" data-answer></p>
+      <div class="chart" data-chart style="height:460px"></div>
+      <p class="note">Median days on market = contract_date − list_date, on sales with both dates and a valid price.</p>
+    </section>
+
+    <section id="q6" class="question">
+      <p class="qnum">Q6</p>
+      <h2>Where is the property tax burden highest?</h2>
+      <p class="answer" data-answer></p>
+      <div class="chart" data-chart style="height:460px"></div>
+      <p class="note">Total annual property tax ÷ total sale price, on sales with a valid price and a tax amount above $0 and below 10% of the sale price.</p>
+    </section>
+
+    <section id="q7" class="question">
+      <p class="qnum">Q7</p>
+      <h2>For a given number of bedrooms, which city is cheapest?</h2>
+      <div class="qcontrols">
+        <label>Bedrooms (exactly)
+          <select id="q7-beds"></select>
+        </label>
+      </div>
+      <p class="answer" data-answer></p>
+      <div class="chart" data-chart style="height:560px"></div>
+      <p class="note">Median sale price and number of sales for homes with exactly this many bedrooms, sales from $10,000 to $5,000,000.</p>
+    </section>
+
+    <section id="q8" class="question">
+      <p class="qnum">Q8</p>
+      <h2>In a given price range, which city sells fastest?</h2>
+      <div class="qcontrols">
+        <label>Minimum price ($)
+          <input id="q8-min" type="number" min="0" step="1000" value="200000" inputmode="numeric">
+        </label>
+        <label>Maximum price ($)
+          <input id="q8-max" type="number" min="0" step="1000" value="400000" inputmode="numeric">
+        </label>
+      </div>
+      <p class="answer" data-answer></p>
+      <div class="chart" data-chart style="height:560px"></div>
+      <p class="note">Both ends are included. Sales above $5,000,000 or below $10,000 are never counted, whatever range you enter.</p>
+    </section>
+
+    <section id="q9" class="question">
+      <p class="qnum">Q9</p>
+      <h2>In a given city and year, which month has the most sales?</h2>
+      <div class="qcontrols">
+        <label>City
+          <select id="q9-city"></select>
+        </label>
+        <label>Year
+          <select id="q9-year"></select>
+        </label>
+      </div>
+      <p class="answer" data-answer></p>
+      <div class="chart" data-chart style="height:380px"></div>
+      <p class="note">All rows with a sale date, with no price rule. Month of sale_date.</p>
+    </section>
+
+    <section id="q10" class="question">
+      <p class="qnum">Q10</p>
+      <h2>Within a budget, how far from campus are the homes?</h2>
+      <div class="qcontrols">
+        <label>Campus area
+          <select id="q10-campus"></select>
+        </label>
+        <label>Maximum budget ($)
+          <input id="q10-budget" type="number" min="0" step="1000" value="400000" inputmode="numeric">
+        </label>
+        <label>Minimum bedrooms
+          <input id="q10-beds" type="number" min="0" step="1" value="3" inputmode="numeric">
+        </label>
+      </div>
+      <p class="answer" data-answer></p>
+      <div class="chart" data-chart style="height:380px"></div>
+      <p class="note">Sales at or under the budget with at least this many bedrooms, sales from $10,000 to $5,000,000. Distance is straight-line miles to the campus landmark (miles_to_campus).</p>
     </section>
   </main>
 
-  <footer class="wrap">
-    Data: College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.
+  <footer>
+    <div class="wrap">
+      <p>Data: College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.</p>
+    </div>
   </footer>
 
-  <script>
-    const fmt$ = n => n == null ? "–" : "$" + n.toLocaleString("en-US");
-    const fmtN = n => n == null ? "–" : n.toLocaleString("en-US");
-    const MEASURES = {
-      median_price: { title: "Median sale price by city", f: fmt$ },
-      median_ppsf:  { title: "Median price per square foot by city", f: fmt$ },
-      median_dom:   { title: "Median days on market by city (listing to contract)", f: n => n == null ? "–" : n + " days" }
-    };
-    const isUIUC = c => c.university.startsWith("University of Illinois");
-
-    fetch("data/city_summary.json")
-      .then(r => r.json())
-      .then(d => {
-        const cities = d.cities;
-        const cu = cities.filter(c => c.city === "Champaign")[0];
-        const rank = [...cities].sort((a, b) => a.median_price - b.median_price).indexOf(cu) + 1;
-        document.getElementById("stats").innerHTML = [
-          [fmtN(d.rows_used), "sales analysed"],
-          [cities.length, "cities"],
-          [fmt$(d.overall_median_price), "median price, all cities"],
-          [fmt$(cu.median_price), "median price in Champaign (#" + rank + " cheapest)"]
-        ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
-
-        // Bar chart
-        let measure = "median_price";
-        function drawBars() {
-          const m = MEASURES[measure];
-          document.getElementById("chart-title").textContent = m.title;
-          const list = [...cities].sort((a, b) => b[measure] - a[measure]);
-          const max = Math.max(...list.map(c => c[measure]));
-          document.getElementById("bars").innerHTML = list.map(c => `
-            <div class="row ${isUIUC(c) ? "uiuc" : ""}">
-              <span class="name" title="${c.city}, ${c.state}">${c.city}, ${c.state}</span>
-              <span class="track"><span class="fill" style="width:${(c[measure] / max * 100).toFixed(1)}%"></span></span>
-              <span class="val">${m.f(c[measure])}</span>
-            </div>`).join("");
-        }
-        document.querySelectorAll(".controls button").forEach(b => b.addEventListener("click", () => {
-          measure = b.dataset.m;
-          document.querySelectorAll(".controls button").forEach(x => x.setAttribute("aria-pressed", x === b));
-          drawBars();
-        }));
-        drawBars();
-
-        // Table
-        let sortKey = "median_price", asc = false;
-        function drawTable() {
-          const list = [...cities].sort((a, b) => {
-            const x = a[sortKey], y = b[sortKey];
-            const r = typeof x === "string" ? x.localeCompare(y) : x - y;
-            return asc ? r : -r;
-          });
-          document.getElementById("tbody").innerHTML = list.map(c => `
-            <tr class="${isUIUC(c) ? "uiuc" : ""}">
-              <td>${c.city}, ${c.state}</td>
-              <td>${fmtN(c.sales)}</td>
-              <td>${fmt$(c.median_price)}</td>
-              <td>${fmt$(c.median_ppsf)}</td>
-              <td>${fmtN(c.median_sqft)}</td>
-              <td>${c.median_dom ?? "–"}</td>
-              <td>${c.median_year_built}</td>
-            </tr>`).join("");
-          document.querySelectorAll("th").forEach(th => {
-            th.classList.toggle("sorted", th.dataset.k === sortKey);
-            th.classList.toggle("asc", th.dataset.k === sortKey && asc);
-          });
-        }
-        document.querySelectorAll("th").forEach(th => th.addEventListener("click", () => {
-          if (sortKey === th.dataset.k) asc = !asc;
-          else { sortKey = th.dataset.k; asc = th.dataset.k === "city"; }
-          drawTable();
-        }));
-        drawTable();
-
-        // Rules
-        const [lo, hi] = d.price_rule;
-        document.getElementById("rules").innerHTML = [
-          `<b>Price rule:</b> only sales from ${fmt$(lo)} to ${fmt$(hi)} are included. That leaves out ${fmtN(d.rows_excluded_price)} of the ${fmtN(d.total_rows)} sales, which have implausible prices (as low as $0 or as high as $81.5 million).`,
-          `All figures are medians, which are less affected by unusual sales than averages. Prices are rounded to whole dollars.`,
-          `<b>Price per square foot</b> uses only homes with a living area above 0 sq ft.`,
-          `<b>Days on market</b> is the number of days from <code>list_date</code> to <code>contract_date</code>, counted only for sales that have both dates. A missing date is not treated as zero. Many homes sold without a listing (often new construction), so this figure describes listed homes only.`,
-          `Sales are counted by <code>listing_id</code>. Rows that share a street address are separate units and are kept.`,
-          `Sales closed from ${d.sale_years[0]} to ${d.sale_years[1]}. Every number is computed from <code>data/college_town_home_sales.csv</code> by <code>scripts/build_city_summary.py</code>.`
-        ].map(x => `<li>${x}</li>`).join("");
-      })
-      .catch(() => {
-        document.getElementById("bars").textContent = "The data file could not be loaded.";
-      });
-  </script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"></script>
+  <script src="js/stats.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
